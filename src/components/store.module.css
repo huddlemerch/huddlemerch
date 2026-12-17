@@ -1,0 +1,273 @@
+.store {
+  background: var(--white);
+}
+
+.top {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.top p {
+  text-wrap: balance;
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--gray);
+}
+
+.street {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.street li {
+  container-type: inline-size;
+}
+
+.shop {
+  --fill: var(--volt);
+  --stripe: var(--charcoal);
+
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  transition: transform 300ms var(--ease);
+}
+
+.shop:hover {
+  transform: translateY(-8px);
+}
+
+.teal {
+  --fill: var(--lime-teal);
+  --stripe: #14b8a6;
+}
+
+.purple {
+  --fill: linear-gradient(115deg, #c4f542, #8b5cf6);
+  --stripe: #8b5cf6;
+}
+
+/* The name board stands on the roof on two little posts. */
+.sign {
+  position: relative;
+  align-self: center;
+  margin-bottom: 14px;
+  padding: 10px 24px;
+  border-radius: 18px;
+  background: var(--charcoal);
+  color: var(--white);
+  font: 600 20px/28px var(--heading);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.sign::before,
+.sign::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 6px;
+  height: 14px;
+  background: var(--charcoal);
+}
+
+.sign::before {
+  left: 28px;
+}
+
+.sign::after {
+  right: 28px;
+}
+
+/* Awning: a solid rail, then one round-ended strip of cloth per stripe */
+.awning {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 88px;
+  border-top: 16px solid var(--stripe);
+  border-radius: 16px 16px 0 0;
+  filter: drop-shadow(0 8px 8px rgb(23 23 23 / 18%));
+}
+
+.awning i {
+  flex: 1;
+  border-radius: 0 0 99px 99px;
+  background: var(--white);
+  transform-origin: top;
+}
+
+.awning i:nth-child(odd) {
+  background: var(--stripe);
+}
+
+/* A breeze runs along the cloth. */
+.shop:hover .awning i {
+  animation: breeze 500ms ease-in-out;
+}
+
+.awning i:nth-child(3n + 2) {
+  animation-delay: 70ms !important;
+}
+
+.awning i:nth-child(3n) {
+  animation-delay: 140ms !important;
+}
+
+@keyframes breeze {
+  50% {
+    transform: scaleY(1.12);
+  }
+}
+
+/* Its height follows its width, so the merch always overlaps the same way. */
+.window {
+  position: relative;
+  height: calc(85cqw + 116px);
+  margin: -44px 16px 0;
+  border-radius: 0 0 28px 28px;
+  background: var(--fill);
+}
+
+.window img {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 12px 12px rgb(20 30 20 / 30%));
+  transition: transform 400ms var(--ease);
+}
+
+.window img:nth-child(1) {
+  left: 14%;
+  top: 64px;
+  width: 72%;
+}
+
+.window img:nth-child(2),
+.window img:nth-child(3) {
+  bottom: 88px;
+  width: auto;
+  max-width: 46%;
+  max-height: 140px;
+}
+
+.window img:nth-child(2) {
+  left: 5%;
+}
+
+.window img:nth-child(3) {
+  right: 5%;
+}
+
+/* The merch leans in to say hello. */
+.shop:hover img:nth-child(1) {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.shop:hover img:nth-child(2) {
+  transform: rotate(-5deg) scale(1.06);
+}
+
+.shop:hover img:nth-child(3) {
+  transform: rotate(5deg) scale(1.06);
+}
+
+.door {
+  position: absolute;
+  inset: auto 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  border-radius: 18px;
+  background: var(--white);
+  font-weight: 600;
+  transition:
+    background 160ms,
+    color 160ms;
+}
+
+.shop:hover .door {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 40px;
+  margin-top: 56px;
+}
+
+.points li {
+  display: flex;
+  gap: 12px;
+}
+
+.points svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (max-width: 1180px) {
+  .street {
+    gap: 24px;
+  }
+
+  .points {
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .top {
+    margin-bottom: 40px;
+  }
+
+  .sign {
+    padding-inline: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .points {
+    flex-direction: column;
+    width: fit-content;
+    margin: 40px auto 0;
+  }
+}
+
+/* Phones: swipe along the street. The next shop peeks in from the side. */
+@media (max-width: 700px) {
+  .street {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 320px);
+    gap: 16px;
+    margin-inline: -24px;
+    padding: 8px 24px 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+  }
+
+  .street li {
+    scroll-snap-align: start;
+  }
+
+  .points {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .street {
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+}

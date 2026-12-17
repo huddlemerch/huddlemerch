@@ -1,0 +1,293 @@
+/* Keeps the slanted tape's ends from widening the page */
+.header {
+  overflow-x: clip;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(calc(100svh - 168px), 760px);
+  background: var(--volt);
+  overflow: hidden;
+}
+
+/* Close-up of a green knit shirt */
+.shirt {
+  z-index: -1;
+  object-fit: cover;
+}
+
+/* Zoom in a little so the sleeve seams stay clear of the text. */
+@media (max-width: 1600px) {
+  .shirt {
+    scale: 1.14;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 64px;
+  padding-block: 48px 72px;
+}
+
+.soon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 32px;
+  font: 500 14px/20px ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.soon span {
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: var(--charcoal);
+  color: var(--white);
+  font: 600 14px/20px var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The logo's lettering, as big as the column allows */
+.brand {
+  width: max-content;
+  margin-left: -0.04em;
+  font: 900 min(8.2vw, 112px) / 0.86 var(--wordmark);
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.brand small {
+  display: block;
+  margin-top: 0.32em;
+  font-size: 0.5em;
+  font-weight: 800;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  text-align: center;
+}
+
+.headline {
+  margin-top: 40px;
+  font: 600 32px/40px var(--heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 26rem;
+  margin: 12px 0 32px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.cta {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.cta:hover {
+  background: var(--graphite);
+}
+
+.copy form {
+  margin: 0;
+}
+
+/* The huddle: the merch, shoulder to shoulder. It starts apart and closes
+   in when the page opens. */
+.huddle {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc((100svh - 264px) * 1.16), 660px);
+  min-width: min(100%, 440px);
+  aspect-ratio: 1.16;
+}
+
+.huddle img {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 18px 16px rgb(20 30 0 / 36%));
+  animation: gather 900ms var(--ease) backwards;
+}
+
+.crewneck {
+  --from: -90px, -40px;
+
+  left: 0;
+  top: 1%;
+  width: 56%;
+  rotate: -5deg;
+}
+
+.hoodie {
+  --from: 90px, -40px;
+
+  right: -1%;
+  top: 0;
+  width: 55%;
+  rotate: 5deg;
+}
+
+.tee {
+  --from: 0, 90px;
+
+  left: 23%;
+  top: 27%;
+  width: 54%;
+}
+
+.cap {
+  --from: -120px, 60px;
+
+  left: 1%;
+  bottom: 2%;
+  width: 37%;
+  rotate: -5deg;
+}
+
+.tumbler {
+  --from: 0, 120px;
+
+  left: 57%;
+  bottom: 0;
+  width: 15%;
+}
+
+.tote {
+  --from: 120px, 60px;
+
+  right: 0;
+  bottom: 1%;
+  width: 31%;
+  rotate: 4deg;
+}
+
+@keyframes gather {
+  from {
+    opacity: 0;
+    transform: translate(var(--from));
+  }
+}
+
+/* White tape laid at a slant over the edge of the next section */
+.tape {
+  position: relative;
+  z-index: 2;
+  width: 104%;
+  margin: -40px -2% -32px;
+  padding-block: 20px;
+  background: var(--white);
+  box-shadow: 0 12px 32px rgb(23 23 23 / 20%);
+  transform: rotate(-1.6deg);
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 40s linear infinite;
+}
+
+.track ul {
+  display: flex;
+}
+
+.track li {
+  display: flex;
+  align-items: center;
+  font: 900 40px/48px var(--wordmark);
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Green slashes between the words */
+.track li::after {
+  content: "";
+  width: 48px;
+  height: 0.8em;
+  margin-inline: 32px;
+  background: repeating-linear-gradient(90deg, var(--volt) 0 11px, transparent 11px 18px);
+  transform: skewX(-28deg);
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding-block: 40px 64px;
+  }
+
+  .brand {
+    font-size: 7.6vw;
+  }
+
+  .headline {
+    margin-top: 28px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .soon {
+    margin-bottom: 24px;
+  }
+
+  .lede {
+    margin: 8px 0 24px;
+  }
+
+  .huddle {
+    width: min(100%, 560px);
+    min-width: 0;
+  }
+
+  .tape {
+    margin-block: -24px -16px;
+    padding-block: 14px;
+  }
+
+  .track li {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .track li::after {
+    width: 30px;
+    margin-inline: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .brand {
+    font-size: min(16.4vw, 100px);
+  }
+
+  .huddle {
+    width: min(100%, 460px);
+  }
+}

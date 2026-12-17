@@ -1,0 +1,237 @@
+/* The app window. What's inside each screen lives in dashboard/. */
+.tools {
+  background: var(--volt);
+}
+
+.intro {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.intro p {
+  text-wrap: balance;
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  border-radius: 32px;
+  background: var(--off-white);
+  box-shadow: 0 32px 64px rgb(60 85 0 / 22%);
+  overflow: hidden;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 16px 24px;
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.logo {
+  margin: 0 0 32px 12px;
+}
+
+.tabs {
+  display: grid;
+  gap: 8px;
+}
+
+.tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--white);
+  font: 500 16px/24px var(--body);
+  text-align: left;
+  cursor: pointer;
+  transition: background 160ms var(--ease);
+}
+
+.tabs button:hover {
+  background: var(--graphite);
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--volt);
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.tabs button:focus-visible {
+  outline-color: var(--white);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border-radius: 8px;
+  background: var(--volt);
+  color: var(--charcoal);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tabs button[aria-selected="true"] .badge {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.club {
+  margin-top: auto;
+  padding-inline: 14px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--cloud);
+}
+
+/* All the screens share one cell, so the window is always as tall as the
+   tallest one and never changes size. */
+.panel {
+  grid-area: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 624px;
+  padding: 28px;
+  animation: in 400ms var(--ease);
+}
+
+.panel > :last-child {
+  flex: 1;
+}
+
+.panel[data-off] {
+  visibility: hidden;
+}
+
+/* Animations play again each time a screen opens. */
+.panel[data-off],
+.panel[data-off] * {
+  animation: none;
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.included {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 40px;
+}
+
+.included li {
+  display: flex;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.included svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (max-width: 1240px) {
+  .included {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    column-gap: 64px;
+  }
+}
+
+/* Tablets and phones: the sidebar becomes a bar of tabs on top. */
+@media (max-width: 1000px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    padding: 8px;
+  }
+
+  .panel {
+    grid-area: 2 / 1;
+  }
+
+  .logo,
+  .long,
+  .club {
+    display: none;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .tabs button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 64px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .badge {
+    position: absolute;
+    top: 4px;
+    left: calc(50% + 10px);
+    width: 20px;
+    height: 20px;
+    border-radius: 7px;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    margin-bottom: 32px;
+  }
+
+  .app {
+    border-radius: 24px;
+  }
+
+  .side {
+    border-radius: 24px 24px 0 0;
+  }
+
+  .tabs button {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .panel {
+    min-height: 0;
+    padding: 20px 12px 12px;
+  }
+
+  .panel h3 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .included {
+    grid-template-columns: auto;
+    justify-content: start;
+  }
+}

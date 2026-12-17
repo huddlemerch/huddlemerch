@@ -1,0 +1,19 @@
+.footer {
+  padding-block: 40px;
+  background: var(--charcoal);
+  color: var(--white);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.footer p {
+  color: var(--cloud);
+}

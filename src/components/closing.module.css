@@ -1,0 +1,74 @@
+.closing {
+  --form-error: var(--volt);
+
+  position: relative;
+  isolation: isolate;
+  background: #0c0c0c;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.fabric {
+  z-index: -1;
+  object-fit: cover;
+}
+
+.closing :focus-visible {
+  outline-color: var(--white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 64px;
+  padding-block: 80px;
+}
+
+.copy h2 {
+  font-size: 56px;
+  line-height: 64px;
+}
+
+.copy p {
+  text-wrap: balance;
+  max-width: 26rem;
+  margin-top: 24px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--cloud);
+}
+
+.copy > div {
+  margin: 24px 0 0;
+}
+
+.patch {
+  justify-self: center;
+  width: min(100%, 600px);
+  height: auto;
+  filter: brightness(1.13) drop-shadow(0 10px 10px rgb(0 0 0 / 70%));
+  rotate: -5deg;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    gap: 32px;
+    padding-block: 56px;
+  }
+
+  .copy h2 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .patch {
+    width: min(100%, 360px);
+  }
+}

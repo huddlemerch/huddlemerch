@@ -1,0 +1,57 @@
+.faq {
+  background: var(--off-white);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px 48px;
+}
+
+.faq details + details {
+  border-top: 1px solid var(--cloud);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 24px;
+  font: 600 18px/28px var(--body);
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq details:first-child summary {
+  padding-top: 10px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary svg {
+  flex: none;
+  transition: transform 160ms var(--ease);
+}
+
+.faq details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.faq summary {
+  text-wrap: balance;
+}
+
+.faq details p {
+  max-width: 36rem;
+  padding: 0 40px 24px 0;
+  color: var(--gray);
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

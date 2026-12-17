@@ -1,0 +1,183 @@
+/* A full-width stage: the product in the middle, the prompt bar in front. */
+.studio {
+  background: var(--lime-teal);
+  overflow: hidden;
+}
+
+.stage {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+/* Keep each short sentence on one line. */
+.line {
+  display: inline-block;
+}
+
+.stage h2 {
+  font-size: 56px;
+  line-height: 64px;
+}
+
+.canvas {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  height: 400px;
+  margin-top: 24px;
+}
+
+.canvas img {
+  place-self: center;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 24px rgb(0 40 36 / 40%));
+}
+
+/* While the idea is being typed the product waits; then it lands. */
+.canvas[data-done="false"] img {
+  opacity: 0;
+  transform: translateY(40px) scale(0.86) rotate(-5deg);
+}
+
+.canvas[data-done="true"] img {
+  transition:
+    transform 600ms cubic-bezier(0.2, 1.5, 0.4, 1),
+    opacity 200ms;
+}
+
+.prompt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 960px;
+  margin-top: 32px;
+  padding: 16px 16px 16px 28px;
+  border-radius: 32px;
+  background: var(--white);
+  box-shadow: 0 24px 48px rgb(0 40 36 / 24%);
+  text-align: left;
+}
+
+.typed {
+  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.typed svg {
+  flex: none;
+}
+
+.typed i {
+  display: inline-block;
+  width: 10px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--charcoal);
+}
+
+.ideas {
+  display: flex;
+  gap: 8px;
+}
+
+.ideas button {
+  min-height: 56px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--muted);
+  color: var(--charcoal);
+  font: 600 16px/24px var(--body);
+  cursor: pointer;
+  transition: background 160ms var(--ease);
+}
+
+.ideas button:hover {
+  background: var(--cloud);
+}
+
+.ideas button[aria-pressed="true"] {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.note {
+  margin-top: 24px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+  text-wrap: balance;
+}
+
+@media (max-width: 1000px) {
+  .prompt {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    max-width: 560px;
+    padding: 20px;
+  }
+
+  .typed {
+    min-height: 56px;
+  }
+}
+
+@media (max-width: 860px) {
+  .stage h2 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .canvas {
+    height: min(80vw, 400px);
+  }
+
+  .prompt {
+    margin-top: 24px;
+    border-radius: 28px;
+  }
+
+  .ideas {
+    flex-wrap: wrap;
+  }
+
+  .ideas button {
+    flex: 1 0 auto;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .typed {
+    gap: 12px;
+    min-height: 72px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 350px) {
+  .ideas {
+    gap: 6px;
+  }
+
+  .ideas button {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+}

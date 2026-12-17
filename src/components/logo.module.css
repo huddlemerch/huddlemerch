@@ -1,0 +1,37 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: 18px;
+}
+
+.logo[data-light] {
+  color: var(--white);
+}
+
+.logo[data-light] small {
+  color: var(--volt);
+}
+
+.symbol {
+  width: 3.1em;
+  flex: none;
+}
+
+.word {
+  font-family: var(--wordmark);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.word small {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.55em;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-align: center;
+}
