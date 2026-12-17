@@ -26,11 +26,11 @@
 }
 
 .shop {
-  --fill: var(--volt);
-  --stripe: var(--charcoal);
+  --color: var(--volt);
 
   display: flex;
   flex-direction: column;
+  align-items: center;
   border-radius: 24px;
   transition: transform 300ms var(--ease);
 }
@@ -40,45 +40,11 @@
 }
 
 .teal {
-  --fill: var(--lime-teal);
-  --stripe: #14b8a6;
+  --color: #14b8a6;
 }
 
 .purple {
-  --fill: linear-gradient(115deg, #c4f542, #8b5cf6);
-  --stripe: #8b5cf6;
-}
-
-/* The name board stands on the roof on two little posts. */
-.sign {
-  position: relative;
-  align-self: center;
-  margin-bottom: 14px;
-  padding: 10px 24px;
-  border-radius: 18px;
-  background: var(--charcoal);
-  color: var(--white);
-  font: 600 20px/28px var(--heading);
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.sign::before,
-.sign::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  width: 6px;
-  height: 14px;
-  background: var(--charcoal);
-}
-
-.sign::before {
-  left: 28px;
-}
-
-.sign::after {
-  right: 28px;
+  --color: #8b5cf6;
 }
 
 /* Awning: a solid rail, then one round-ended strip of cloth per stripe */
@@ -86,10 +52,11 @@
   position: relative;
   z-index: 1;
   display: flex;
+  width: 100%;
   height: 88px;
-  border-top: 16px solid var(--stripe);
+  border-top: 16px solid var(--color);
   border-radius: 16px 16px 0 0;
-  filter: drop-shadow(0 8px 8px rgb(23 23 23 / 18%));
+  filter: drop-shadow(0 8px 8px rgb(23 23 23 / 12%));
 }
 
 .awning i {
@@ -100,7 +67,7 @@
 }
 
 .awning i:nth-child(odd) {
-  background: var(--stripe);
+  background: var(--color);
 }
 
 /* A breeze runs along the cloth. */
@@ -125,16 +92,17 @@
 /* Its height follows its width, so the merch always overlaps the same way. */
 .window {
   position: relative;
-  height: calc(85cqw + 116px);
+  align-self: stretch;
+  height: calc(85cqw + 44px);
   margin: -44px 16px 0;
-  border-radius: 0 0 28px 28px;
-  background: var(--fill);
+  /* One soft color that melts into the page: no box, no bottom edge */
+  background: linear-gradient(color-mix(in srgb, var(--color) 48%, var(--white)), var(--white));
 }
 
 .window img {
   position: absolute;
   height: auto;
-  filter: drop-shadow(0 12px 12px rgb(20 30 20 / 30%));
+  filter: drop-shadow(0 12px 12px rgb(20 30 20 / 22%));
   transition: transform 400ms var(--ease);
 }
 
@@ -146,7 +114,7 @@
 
 .window img:nth-child(2),
 .window img:nth-child(3) {
-  bottom: 88px;
+  bottom: 16px;
   width: auto;
   max-width: 46%;
   max-height: 140px;
@@ -173,16 +141,22 @@
   transform: rotate(5deg) scale(1.06);
 }
 
+.name {
+  margin-top: 12px;
+  font: 600 24px/32px var(--heading);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
 .door {
-  position: absolute;
-  inset: auto 16px 16px;
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  min-height: 56px;
-  border-radius: 18px;
-  background: var(--white);
+  min-height: 48px;
+  margin-top: 12px;
+  padding-inline: 24px;
+  border-radius: 16px;
+  background: var(--muted);
   font-weight: 600;
   transition:
     background 160ms,
@@ -225,12 +199,6 @@
 @media (max-width: 1000px) {
   .top {
     margin-bottom: 40px;
-  }
-
-  .sign {
-    padding-inline: 16px;
-    font-size: 16px;
-    line-height: 24px;
   }
 
   .points {

@@ -1,6 +1,12 @@
 /* The app window. What's inside each screen lives in dashboard/. */
+/* Extra room on top for the slanted tape that hangs over from the hero */
 .tools {
-  background: var(--volt);
+  padding-block: 120px 160px;
+}
+
+/* In front of the shirt fabric */
+.tools > div {
+  position: relative;
 }
 
 .intro {
@@ -20,7 +26,7 @@
   grid-template-columns: 224px minmax(0, 1fr);
   border-radius: 32px;
   background: var(--off-white);
-  box-shadow: 0 32px 64px rgb(60 85 0 / 22%);
+  box-shadow: 0 24px 56px rgb(60 85 0 / 16%);
   overflow: hidden;
 }
 
@@ -90,14 +96,6 @@
   color: var(--white);
 }
 
-.club {
-  margin-top: auto;
-  padding-inline: 14px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--cloud);
-}
-
 /* All the screens share one cell, so the window is always as tall as the
    tallest one and never changes size. */
 .panel {
@@ -130,33 +128,6 @@
   }
 }
 
-.included {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  gap: 16px 32px;
-  margin-top: 40px;
-}
-
-.included li {
-  display: flex;
-  gap: 12px;
-  font-weight: 500;
-}
-
-.included svg {
-  flex: none;
-  margin-top: 2px;
-}
-
-@media (max-width: 1240px) {
-  .included {
-    grid-template-columns: auto auto;
-    justify-content: center;
-    column-gap: 64px;
-  }
-}
-
 /* Tablets and phones: the sidebar becomes a bar of tabs on top. */
 @media (max-width: 1000px) {
   .app {
@@ -172,8 +143,7 @@
   }
 
   .logo,
-  .long,
-  .club {
+  .long {
     display: none;
   }
 
@@ -229,9 +199,15 @@
     font-size: 20px;
     line-height: 28px;
   }
+}
 
-  .included {
-    grid-template-columns: auto;
-    justify-content: start;
+/* The whole T-shirt shows here (see garment.tsx): end above its hem. */
+@media (min-width: 2800px) {
+  .tools {
+    padding-bottom: 540px;
+  }
+
+  .tools > div {
+    zoom: 1.2;
   }
 }

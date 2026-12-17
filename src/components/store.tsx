@@ -22,7 +22,6 @@ export function Store() {
           {STORES.map((store) => (
             <li key={store.slug}>
               <Link href={`/store/${store.slug}`} className={`${styles.shop} ${styles[store.theme]}`}>
-                <span className={styles.sign}>{store.name}</span>
                 <span className={styles.awning} aria-hidden="true">
                   {STRIPES.map((stripe) => (
                     <i key={stripe} />
@@ -32,9 +31,10 @@ export function Store() {
                   {store.items.slice(0, 3).map((item) => (
                     <Product key={item.product} name={item.product} sizes="(max-width: 900px) 50vw, 240px" />
                   ))}
-                  <span className={styles.door}>
-                    Visit store <ArrowRight size={20} aria-hidden="true" />
-                  </span>
+                </span>
+                <span className={styles.name}>{store.name}</span>
+                <span className={styles.door}>
+                  Visit store <ArrowRight size={20} aria-hidden="true" />
                 </span>
               </Link>
             </li>

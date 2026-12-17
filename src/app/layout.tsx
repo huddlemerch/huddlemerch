@@ -11,9 +11,9 @@ const wordmark = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-const title = "Huddle Merch | Coming soon";
+const title = "Huddle Merch | Everyone approves. Everything arrives.";
 const description =
-  "Design, collect sizes, approve artwork and order custom merch for any group, all in one place. Huddle Merch is coming soon.";
+  "Buy merch for your organization, get sign-off from your people, and sell it in your own online store. Huddle Merch is coming soon.";
 
 export const metadata: Metadata = {
   title,

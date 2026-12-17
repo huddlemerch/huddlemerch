@@ -5,25 +5,9 @@
 
 .hero {
   position: relative;
-  isolation: isolate;
   display: grid;
   align-items: center;
   min-height: min(calc(100svh - 168px), 760px);
-  background: var(--volt);
-  overflow: hidden;
-}
-
-/* Close-up of a green knit shirt */
-.shirt {
-  z-index: -1;
-  object-fit: cover;
-}
-
-/* Zoom in a little so the sleeve seams stay clear of the text. */
-@media (max-width: 1600px) {
-  .shirt {
-    scale: 1.14;
-  }
 }
 
 .inner {
@@ -77,14 +61,24 @@
 
 .headline {
   margin-top: 40px;
-  font: 600 32px/40px var(--heading);
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  font: 300 56px/64px var(--heading); /* light, against the heavy wordmark */
+  letter-spacing: -0.03em;
+}
+
+.headline span {
+  display: block;
+}
+
+@media (max-width: 1280px) {
+  .headline {
+    font-size: 40px;
+    line-height: 48px;
+  }
 }
 
 .lede {
-  max-width: 26rem;
-  margin: 12px 0 32px;
+  text-wrap: balance; /* one line, or two even ones on small screens */
+  margin: 16px 0 32px;
   font-size: 18px;
   line-height: 28px;
 }
@@ -183,10 +177,10 @@
   position: relative;
   z-index: 2;
   width: 104%;
-  margin: -40px -2% -32px;
-  padding-block: 20px;
+  margin: -32px -2% -24px;
+  padding-block: 14px;
   background: var(--white);
-  box-shadow: 0 12px 32px rgb(23 23 23 / 20%);
+  box-shadow: 0 8px 24px rgb(60 85 0 / 14%);
   transform: rotate(-1.6deg);
   overflow: hidden;
 }
@@ -204,7 +198,7 @@
 .track li {
   display: flex;
   align-items: center;
-  font: 900 40px/48px var(--wordmark);
+  font: 900 28px/36px var(--wordmark);
   font-stretch: 125%;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -214,16 +208,16 @@
 /* Green slashes between the words */
 .track li::after {
   content: "";
-  width: 48px;
+  width: 30px;
   height: 0.8em;
-  margin-inline: 32px;
+  margin-inline: 28px;
   background: repeating-linear-gradient(90deg, var(--volt) 0 11px, transparent 11px 18px);
   transform: skewX(-28deg);
 }
 
 @keyframes slide {
   to {
-    transform: translateX(-25%);
+    transform: translateX(-12.5%);
   }
 }
 
@@ -244,8 +238,8 @@
 
   .headline {
     margin-top: 28px;
-    font-size: 24px;
-    line-height: 32px;
+    font-size: 32px;
+    line-height: 40px;
   }
 
   .soon {
@@ -263,12 +257,12 @@
 
   .tape {
     margin-block: -24px -16px;
-    padding-block: 14px;
+    padding-block: 12px;
   }
 
   .track li {
-    font-size: 24px;
-    line-height: 32px;
+    font-size: 22px;
+    line-height: 28px;
   }
 
   .track li::after {
@@ -287,7 +281,20 @@
     font-size: min(16.4vw, 100px);
   }
 
+  .headline {
+    font-size: min(9.2vw, 40px);
+    line-height: 1.2;
+  }
+
   .huddle {
     width: min(100%, 460px);
+  }
+}
+
+/* The whole T-shirt shows here (see garment.tsx): start below its collar. */
+@media (min-width: 2800px) {
+  .inner {
+    padding-top: 490px;
+    zoom: 1.2;
   }
 }

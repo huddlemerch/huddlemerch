@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { NAV_LINKS } from "@/data/site";
@@ -25,17 +26,17 @@ export function Nav({ signups }: { signups: boolean }) {
   }, [open]);
 
   const links = NAV_LINKS.map((link) => (
-    <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+    <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
       {link.label}
-    </a>
+    </Link>
   ));
 
   return (
     <nav className={styles.nav} aria-label="Main" ref={ref}>
       <div className={`wrap ${styles.bar}`} data-signups={signups}>
-        <a href="#top" aria-label="Huddle Merch, back to top">
+        <Link href="/#top" aria-label="Huddle Merch, home">
           <Logo />
-        </a>
+        </Link>
         <div className={styles.links}>{links}</div>
         <div className={styles.end}>
           {signups && (

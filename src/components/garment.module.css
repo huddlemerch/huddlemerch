@@ -1,0 +1,270 @@
+.garment {
+  position: relative;
+  isolation: isolate;
+  background: var(--volt);
+}
+
+/* The cloth fades into the white section below instead of ending in a line */
+.garment::after {
+  position: absolute;
+  inset: auto 0 -2px; /* laps the next section, so no hairline shows */
+  z-index: -1;
+  height: 400px;
+  background: linear-gradient(
+    to top,
+    var(--white) 4%,
+    rgb(255 255 255 / 92%) 16%,
+    rgb(255 255 255 / 70%) 32%,
+    rgb(255 255 255 / 38%) 52%,
+    rgb(255 255 255 / 12%) 76%,
+    transparent
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.shirt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.folds {
+  z-index: -2;
+  object-fit: cover;
+  opacity: 0.75;
+}
+
+/* Fine cotton grain, kept in its own tile so it is sharp at every zoom */
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/grain.webp") 0 0 / 288px;
+  opacity: 0.5;
+}
+
+.tee,
+.huddle,
+.neck {
+  display: none;
+}
+
+/* The same 2800px is used in hero.module.css and features.module.css. */
+@media (min-width: 2800px) {
+  .garment {
+    overflow-x: clip;
+    background: var(--white);
+  }
+
+  .garment::after {
+    display: none;
+  }
+
+  .shirt {
+    inset: 80px auto 160px 50%;
+    width: 2800px;
+    margin-left: -1400px;
+    overflow: visible;
+    filter: drop-shadow(0 6px 8px rgb(40 62 0 / 25%)) drop-shadow(0 24px 36px rgb(40 62 0 / 25%));
+  }
+
+  .folds {
+    display: none;
+  }
+
+  /* More merch, shoulder to shoulder behind the green shirt. White designs
+     on black behind, green designs on white in front, so it all stays in the
+     brand's colors and the green shirt stays in charge. */
+  .huddle {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Laid out at the green shirt's size, then scaled down with zoom. */
+  .mate {
+    position: absolute;
+    left: 10%;
+    width: 2800px;
+    translate: -50% 0;
+    filter: drop-shadow(0 24px 40px rgb(40 62 0 / 28%));
+  }
+
+  .mate > img:first-child {
+    width: 100%;
+    height: auto;
+  }
+
+  .mate .neck {
+    clip-path: ellipse(11.3% 11.7% at 49.5% 1%);
+  }
+
+  .mate .label {
+    top: 5.9%;
+    scale: 1.15;
+  }
+
+  .backLeft .neck,
+  .frontRight .neck {
+    clip-path: ellipse(9.8% 8.4% at 50% 9%);
+  }
+
+  .backLeft .label,
+  .frontRight .label {
+    top: 12.9%;
+    scale: 0.85;
+  }
+
+  /* A lighter shade on the black garments */
+  .backLeft .neck,
+  .backRight .neck {
+    color: var(--white);
+    opacity: 0.42;
+    mix-blend-mode: screen;
+  }
+
+  .print {
+    position: absolute;
+    top: var(--print-top);
+    left: 50%;
+    width: var(--print);
+    max-width: none;
+    height: auto;
+    translate: -50% 0;
+    opacity: 0.94; /* ink on cloth, not a sticker */
+  }
+
+  .frontLeft .print,
+  .frontRight .print {
+    mix-blend-mode: multiply; /* the white cloth's folds show through */
+  }
+
+  .backLeft {
+    --print: 400px;
+    --print-top: 31%;
+
+    top: 64px;
+    left: 4.5%;
+    zoom: 0.52;
+  }
+
+  .backRight {
+    --print: 380px;
+    --print-top: 26%;
+
+    top: 60px;
+    left: 95.5%;
+    zoom: 0.6;
+  }
+
+  .frontLeft {
+    --print: 900px;
+    --print-top: 28%;
+
+    top: 2880px;
+    zoom: 0.5;
+  }
+
+  .frontRight {
+    --print: 660px;
+    --print-top: 32%;
+
+    top: 3130px;
+    left: 90%;
+    zoom: 0.46;
+  }
+
+  .tee {
+    display: block;
+  }
+
+  .grain {
+    background-size: 432px;
+    opacity: 0.18;
+    mask: url("/tee-green.webp") 0 0 / 100% 100%;
+  }
+
+  /* The neck opening. It cuts off whatever the front collar would cover. */
+  .neck {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: var(--charcoal);
+    opacity: 0.58;
+    mix-blend-mode: multiply;
+    clip-path: ellipse(11.4% 11.8% at 50% 1.95%);
+  }
+
+  /* Printed label on the back of the neck, in a deeper shade of the cloth */
+  .label {
+    position: absolute;
+    top: 6.2%;
+    left: 50%;
+    display: grid;
+    justify-items: center;
+    width: 240px;
+    translate: -50% 0;
+    scale: 1.15; /* the whole label fits above the front collar */
+    transform-origin: top;
+  }
+
+  .symbol {
+    width: 92px;
+  }
+
+  .symbol path {
+    fill: currentcolor;
+  }
+
+  .brand {
+    margin-top: 10px;
+    font: 900 18px/20px var(--wordmark);
+    font-stretch: 125%;
+    text-transform: uppercase;
+  }
+
+  .fabric {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+  }
+
+  .fabric b {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .care {
+    width: 121px;
+    margin-top: 8px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+}
+
+/* More room at the sides: full-size chest prints that still clear the sleeves */
+@media (min-width: 3600px) {
+  .backLeft {
+    --print: 540px;
+
+    left: 7%;
+  }
+
+  .backRight {
+    --print: 620px;
+    --print-top: 29%;
+
+    left: 92.5%;
+  }
+}

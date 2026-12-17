@@ -1,49 +1,37 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Pause, Play } from "lucide-react";
-import { Symbol } from "@/components/logo";
+import Link from "next/link";
+import { ArrowRight, Check, Pause, Play } from "lucide-react";
 import { Product } from "@/components/product";
 import styles from "./how-it-works.module.css";
 
 const SIZES = ["S", "M", "L", "XL"];
 
-/* One order, followed from a message to the front door. The same crewneck
+/* One order, followed from the quote to the first sale. The same crewneck
    stays on stage; each step changes it and the card in front of it. */
 const STEPS = [
   {
-    title: "Share your idea",
-    body: "Tell us what you want and add your logo. No design skills needed.",
-    card: (
-      <div className={styles.message}>
-        <span>
-          <Symbol />
-        </span>
-        <p>Black crewnecks for our run club, please!</p>
-      </div>
-    ),
-  },
-  {
-    title: "Accept the quote",
-    body: "See your design and the price before you commit. Like it? Say yes online.",
+    title: "Get one quote",
+    body: "Tell us what you need. You get one price for the whole order.",
     card: (
       <div className={styles.row}>
         <p>
           <b>Your quote is ready</b>
-          50 crewnecks
+          50 crewnecks, one price
         </p>
-        <span className={styles.accept}>Accept</span>
+        <span className={styles.accept}>View</span>
       </div>
     ),
   },
   {
-    title: "Collect the sizes",
-    body: "Share one link with your group. Everyone picks their own size.",
+    title: "Everyone approves",
+    body: "Share one link. Your people approve the design and pick their sizes.",
     card: (
       <div>
         <p className={styles.count}>
-          <b>What’s your size?</b>
-          42 of 50 in
+          <b>Approved</b>
+          42 of 50 said yes
         </p>
         <div className={styles.sizes}>
           {SIZES.map((size) => (
@@ -56,8 +44,8 @@ const STEPS = [
     ),
   },
   {
-    title: "Get it delivered",
-    body: "We print everything and send it to you. All that’s left is to wear it.",
+    title: "Everything arrives",
+    body: "We print it, pack it and deliver it. You don’t have to chase anyone.",
     card: (
       <div className={styles.row}>
         <span className={styles.tick}>
@@ -67,6 +55,19 @@ const STEPS = [
           <b>Delivered</b>
           50 crewnecks, right on time
         </p>
+      </div>
+    ),
+  },
+  {
+    title: "Open your store",
+    body: "Sell your merch online, in a store with your own name on it.",
+    card: (
+      <div className={styles.row}>
+        <p>
+          <b>Your store is open</b>
+          First crewneck sold
+        </p>
+        <span className={styles.accept}>Visit</span>
       </div>
     ),
   },
@@ -107,8 +108,8 @@ export function HowItWorks() {
     <section className={`section ${styles.how}`} id="how">
       <div className="wrap">
         <div className={styles.head}>
-          <h2>Watch an idea become merch.</h2>
-          <p>Follow one order, from the first message to the front door.</p>
+          <h1>From first quote to first sale.</h1>
+          <p>Follow one order and see how it all comes together.</p>
         </div>
 
         <ol className={styles.steps}>
@@ -144,14 +145,17 @@ export function HowItWorks() {
             onTouchEnd={swipe}
           >
             <div className={styles.product}>
-              {/* Two more slide out from behind when the order arrives. */}
+              {/* Two more slide out when the order arrives; other merch joins them in the store. */}
+              <Product name="hoodie" className={styles.shopLeft} sizes="440px" />
+              <Product name="tee" className={styles.shopRight} sizes="440px" />
               <Product name="crewneck" className={styles.left} sizes="440px" />
               <Product name="crewneck" className={styles.right} sizes="440px" />
               <Product name="blank" sizes="440px" />
               <Product name="crewneck" className={styles.printed} sizes="440px" />
             </div>
+            <div className={styles.awning} />
             {STEPS.map(({ title, card }, index) => (
-              <div key={title} className={styles.card} data-on={index === active || undefined}>
+              <div key={title} className={`${styles.card} ${styles[`card${index + 1}`]}`} data-on={index === active || undefined}>
                 {card}
               </div>
             ))}
@@ -160,6 +164,10 @@ export function HowItWorks() {
             {playing ? <Pause size={20} /> : <Play size={20} />}
           </button>
         </div>
+
+        <Link className={`btn ${styles.next}`} href="/#features">
+          See the dashboard <ArrowRight size={20} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

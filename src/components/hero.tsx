@@ -1,9 +1,7 @@
-import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { NotifyForm } from "@/components/notify-form";
 import { Product } from "@/components/product";
 import { GROUPS } from "@/data/site";
-import shirt from "../../public/shirt.webp";
 import styles from "./hero.module.css";
 
 /* Back to front */
@@ -13,7 +11,6 @@ export function Hero({ signups }: { signups: boolean }) {
   return (
     <header className={styles.header}>
       <div className={styles.hero}>
-        <Image src={shirt} alt="" fill sizes="100vw" preload className={styles.shirt} />
         <div className={`wrap ${styles.inner}`}>
           <div className={styles.copy}>
             <p className={styles.soon}>
@@ -22,15 +19,15 @@ export function Hero({ signups }: { signups: boolean }) {
             <h1 className={styles.brand}>
               Huddle <small>Merch</small>
             </h1>
-            <p className={styles.headline}>Custom merch for your whole huddle.</p>
-            <p className={styles.lede}>
-              Design it, collect everyone’s sizes and order it, all in one place.
+            <p className={styles.headline}>
+              <span>Everyone approves.</span> <span>Everything arrives.</span>
             </p>
+            <p className={styles.lede}>One link. One quote. One store.</p>
             {signups ? (
               <NotifyForm />
             ) : (
-              <a className={`btn ${styles.cta}`} href="#how">
-                See how it works <ArrowDown size={20} aria-hidden="true" />
+              <a className={`btn ${styles.cta}`} href="#features">
+                See the dashboard <ArrowDown size={20} aria-hidden="true" />
               </a>
             )}
           </div>
@@ -47,10 +44,10 @@ export function Hero({ signups }: { signups: boolean }) {
         </div>
       </div>
 
-      {/* Four copies sliding by one leave no seam. Screen readers get one. */}
+      {/* Enough copies to fill a very wide screen; sliding by one leaves no seam. Screen readers get one. */}
       <section className={styles.tape} aria-label="Who it’s for">
         <div className={styles.track}>
-          {[0, 1, 2, 3].map((copy) => (
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((copy) => (
             <ul key={copy} aria-hidden={copy > 0 || undefined}>
               {GROUPS.map((group) => (
                 <li key={group}>{group}</li>

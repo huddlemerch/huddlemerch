@@ -1,11 +1,11 @@
 /* All the page copy that repeats. Edit the words here, not in the components. */
 
 export const NAV_LINKS = [
-  { href: "#how", label: "How it works" },
-  { href: "#features", label: "Tools" },
-  { href: "#store", label: "Store" },
-  { href: "#studio", label: "Studio" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#features", label: "Dashboard" },
+  { href: "/#store", label: "Store" },
+  { href: "/#studio", label: "Studio" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export const GROUPS = ["Teams", "Clubs", "Companies", "Schools", "Events", "Nonprofits", "Creators"];
@@ -17,6 +17,10 @@ export const STORE_POINTS = [
 ];
 
 export const FAQS = [
+  {
+    q: "What does Huddle Merch take care of?",
+    a: "The whole order. We get your design ready, send you one quote, collect everyone’s sizes, print it and deliver it. You just approve it.",
+  },
   {
     q: "Is Huddle Merch only for schools?",
     a: "No. It’s for anyone who needs merch for a group: teams, clubs, companies, events, nonprofits, creators and schools too.",

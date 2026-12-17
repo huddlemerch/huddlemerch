@@ -134,7 +134,7 @@ export function Storefront({ store }: { store: Store }) {
       <footer className={styles.footer}>
         <div className="wrap">
           <h2>Want a store like this?</h2>
-          <Link className="btn" href="/#how">
+          <Link className="btn" href="/how-it-works">
             See how it works
           </Link>
         </div>

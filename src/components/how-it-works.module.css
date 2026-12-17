@@ -1,8 +1,16 @@
 .how {
-  padding-top: 112px;
+  padding-top: 64px;
   background: var(--charcoal);
   color: var(--white);
   overflow: clip;
+}
+
+.next {
+  margin-top: 32px;
+}
+
+.next:focus-visible {
+  outline-color: var(--white);
 }
 
 .head {
@@ -32,13 +40,13 @@
   padding: 0;
   border: 0;
   border-radius: 16px;
-  background: var(--white);
-  color: var(--charcoal);
+  background: var(--charcoal);
+  color: var(--white);
   cursor: pointer;
 }
 
 .player > button:hover {
-  background: var(--muted);
+  background: var(--graphite);
 }
 
 .steps {
@@ -184,11 +192,12 @@
 }
 
 .stage[data-step="3"] .product {
-  left: 62%;
+  left: 66%;
 }
 
 .stage[data-step="4"] .product {
   left: 74%;
+  transform: translateY(24px) scale(0.9);
 }
 
 /* From step 2 the logo is on the crewneck. */
@@ -202,18 +211,41 @@
 }
 
 .left,
-.right {
+.right,
+.product .shopLeft,
+.product .shopRight {
   opacity: 0;
 }
 
-.stage[data-step="4"] .left {
+.stage[data-step="3"] .left,
+.stage[data-step="4"] .shopLeft {
   opacity: 1;
   transform: translateX(-28%) scale(0.82) rotate(-6deg);
 }
 
-.stage[data-step="4"] .right {
+.stage[data-step="3"] .right,
+.stage[data-step="4"] .shopRight {
   opacity: 1;
   transform: translateX(28%) scale(0.82) rotate(6deg);
+}
+
+/* The store opens: an awning like the ones on the home page rolls down */
+.awning {
+  --stripe: 64px;
+
+  position: absolute;
+  inset: 0 0 auto;
+  height: 56px;
+  background: repeating-linear-gradient(90deg, #14b8a6 0 var(--stripe), var(--white) 0 calc(var(--stripe) * 2));
+  mask:
+    linear-gradient(#000 0 0) top / 100% 32px no-repeat,
+    radial-gradient(circle at 50% 0, #000 24px, transparent 25px) 0 31px / var(--stripe) 25px repeat-x;
+  transform: translateY(-100%);
+  transition: transform 700ms var(--ease);
+}
+
+.stage[data-step="4"] .awning {
+  transform: none;
 }
 
 /* One card at a time, beside the crewneck: right of it, then left of it */
@@ -233,15 +265,15 @@
     opacity 200ms;
 }
 
-.card:nth-child(3) {
+.card2 {
   left: 58%;
 }
 
-.card:nth-child(4) {
-  left: 12%;
+.card3 {
+  left: 8%;
 }
 
-.card:nth-child(5) {
+.card4 {
   left: 8%;
 }
 
@@ -264,31 +296,10 @@
   color: var(--charcoal);
 }
 
-.message,
 .row {
   display: flex;
   align-items: center;
   gap: 16px;
-}
-
-.card .message p {
-  text-wrap: balance;
-  font: 600 20px/28px var(--heading);
-  color: var(--charcoal);
-}
-
-.message span {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 80px;
-  height: 64px;
-  border-radius: 16px;
-  background: var(--muted);
-}
-
-.message svg {
-  width: 56px;
 }
 
 .accept {
@@ -346,11 +357,11 @@
     left: 70%;
   }
 
-  .card:nth-child(4) {
-    left: 6%;
+  .card3 {
+    left: 4%;
   }
 
-  .card:nth-child(5) {
+  .card4 {
     left: 4%;
   }
 }
@@ -359,7 +370,7 @@
    and the crewneck in the middle with the card in front. Swipe to move on. */
 @media (max-width: 1000px) {
   .how {
-    padding-top: 104px;
+    padding-top: 48px;
   }
 
   .head {
@@ -444,8 +455,7 @@
     transform: translate(-50%, 0);
   }
 
-  .card b,
-  .card .message p {
+  .card b {
     font-size: 16px;
     line-height: 24px;
   }
@@ -456,17 +466,6 @@
 }
 
 @media (max-width: 640px) {
-  .message span {
-    width: 60px;
-    height: 48px;
-    border-radius: 14px;
-  }
-
-  .message svg {
-    width: 42px;
-  }
-
-  .message,
   .row {
     gap: 12px;
   }
@@ -478,11 +477,5 @@
     font-size: 14px;
     line-height: 20px;
     white-space: nowrap;
-  }
-
-  .card .message p {
-    font-size: 14px;
-    line-height: 20px;
-    white-space: normal;
   }
 }

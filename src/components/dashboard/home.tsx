@@ -37,7 +37,7 @@ export function Home({ orders, onOpen }: { orders: OrdersState; onOpen: (id: str
           <ul className={styles.chart}>
             {MONTHS.map(([month, count]) => (
               <li key={month}>
-                <span>{count}</span>
+                <span className={month === "Dec" ? undefined : "srOnly"}>{count}</span>
                 <i style={{ height: `${(count / 178) * 100}%` }} />
                 <b>{month}</b>
               </li>

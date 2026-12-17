@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Check, House, Package, Palette, Store } from "lucide-react";
+import { House, Package, Palette, Store } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { DesignStudio } from "@/components/dashboard/design-studio";
 import { Home } from "@/components/dashboard/home";
@@ -17,13 +17,6 @@ const SCREENS = [
 ] as const;
 
 type ScreenId = (typeof SCREENS)[number]["id"];
-
-const INCLUDED = [
-  "One link to collect everyone’s sizes",
-  "Quotes and invoices in one place",
-  "Past designs, ready to reuse",
-  "Reports for each month",
-];
 
 /** A sneak peek of the app itself: four working screens with sample data. */
 export function Features() {
@@ -65,8 +58,8 @@ export function Features() {
     <section className={`section ${styles.tools}`} id="features">
       <div className="wrap">
         <div className={styles.intro}>
-          <h2>Take a sneak peek inside.</h2>
-          <p>Your orders, designs and store, all in one place. Go on, click around.</p>
+          <h2>Every order, under control.</h2>
+          <p>See it, approve it, done. Go on, click around.</p>
         </div>
 
         <div className={styles.app}>
@@ -103,7 +96,6 @@ export function Features() {
                 </button>
               ))}
             </div>
-            <p className={styles.club}>Riverside Run Club</p>
           </div>
 
           {SCREENS.map(({ id }) => (
@@ -119,15 +111,6 @@ export function Features() {
             </div>
           ))}
         </div>
-
-        <ul className={styles.included}>
-          {INCLUDED.map((point) => (
-            <li key={point}>
-              <Check size={20} strokeWidth={3} aria-hidden="true" />
-              {point}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

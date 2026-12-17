@@ -10,6 +10,7 @@
   --cloud: #e5e7eb;
   --gray: #4b5563;
   --white: #fff;
+  --lime-tint: #e9f9c0;
   --lime-teal: linear-gradient(115deg, #c4f542, #14b8a6);
 
   --heading: var(--font-sora), system-ui, sans-serif;
@@ -199,5 +200,54 @@ h3 {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Very wide or zoomed-out screens: the page grows with the width, so it keeps
+   its normal look instead of turning into a thin strip. The T-shirt around the
+   hero (garment.tsx) is 2800px wide, so it grows a little less. */
+@media (min-width: 2800px) {
+  :root {
+    --grow: 1;
+  }
+
+  body :has(~ main),
+  main ~ footer,
+  main > * {
+    zoom: calc(var(--grow) * 1.5);
+  }
+
+  main > [data-garment] {
+    zoom: var(--grow);
+  }
+}
+
+@media (min-width: 3600px) {
+  :root {
+    --grow: 1.2;
+  }
+}
+
+@media (min-width: 4300px) {
+  :root {
+    --grow: 1.45;
+  }
+}
+
+@media (min-width: 5200px) {
+  :root {
+    --grow: 1.75;
+  }
+}
+
+@media (min-width: 6200px) {
+  :root {
+    --grow: 2.1;
+  }
+}
+
+@media (min-width: 7300px) {
+  :root {
+    --grow: 2.45;
   }
 }
